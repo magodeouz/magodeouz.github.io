@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pirincin Taşı / One in a Million</title>
+<meta name="description" content="Bir milyon tane, tek bir taş. One million grains, one stone.">
+<meta property="og:title" content="Pirincin Taşı"><meta property="og:description" content="Bir milyon tane, tek bir taş. Bulabilir misin?"><meta property="og:image" content="https://magodeouz.github.io/pirincin-tasi/cuval.webp">
+<style>body{margin:0 auto;max-width:560px;padding:32px 20px 56px;background:#fbf5e8;color:#2a1a0c;font:17px/1.6 system-ui,sans-serif}h1{font-size:32px;line-height:1.15;margin:20px 0 8px}h2{font-size:20px;margin:36px 0 4px}img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}a{color:#8a2018}.go{display:block;margin:12px 0;padding:14px;border-radius:14px;background:#2f7d3b;color:#fff;font-weight:700;text-align:center;text-decoration:none}#code{padding:12px 16px;border-radius:14px;background:#eadbb6}#code b{font-size:22px;letter-spacing:.08em}[hidden]{display:none}</style></head><body>
+<main>
+<img src="cuval.webp" alt="" width="300">
+<h1 data-en="One in a Million">Pirincin Taşı</h1>
+<p data-en="A sack with one million grains of rice and a single stone in it. Sort, sell, build machines and find it.">Bir çuvalda bir milyon pirinç ve tek bir taş var. Ayıkla, sat, makineleri kur, taşı bul.</p>
+<p id="code" hidden><span data-en="Challenge code:">Meydan okuma kodu:</span> <b></b><br><span data-en="Enter it in the game to race through the same sack.">Oyunda bu kodu yaz, aynı çuvalda yarış.</span></p>
+<a class="go" id="ios" hidden data-en="Download on the App Store">App Store'dan indir</a>
+<a class="go" id="android" hidden data-en="Get it on Google Play">Google Play'den indir</a>
+<p id="soon" data-en="Coming soon to phones.">Yakında telefonlarda.</p>
+<h2 data-en="Support">Destek</h2>
+<p><span data-en="Found a problem or have a question?">Bir şey mi bozuldu, aklına bir şey mi takıldı?</span> <a href="mailto:magodeouz@gmail.com">magodeouz@gmail.com</a></p>
+<p data-en="If you bought the full game and changed phones: open the shop, then Settings, and tap “Restore purchase”.">Tam sürümü aldıysan ve telefon değiştirdiysen: dükkânda Ayarlar'ı aç, "Satın almayı geri yükle"ye dokun.</p>
+<p><a href="gizlilik.html" data-en="Privacy">Gizlilik</a></p>
+</main>
+<script>
+// Mağaza adresleri yayından sonra buraya yazılır; boşken "yakında" görünür
+const STORE={ios:'',android:''};
+if(!/^tr/i.test(navigator.language)){document.documentElement.lang='en';for(const e of document.querySelectorAll('[data-en]'))e.textContent=e.dataset.en;document.querySelector('img').src='sack.webp'}
+const k=(new URLSearchParams(location.search).get('k')||'').toUpperCase();if(/^[0-9A-Z]{6}([0-9A-Z]{3})?$/.test(k)){const c=document.getElementById('code');c.hidden=false;c.querySelector('b').textContent=k}
+const os=/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':/Android/.test(navigator.userAgent)?'android':'';
+for(const n in STORE)if(STORE[n]){const a=document.getElementById(n);a.href=STORE[n];a.hidden=!!os&&os!=n;document.getElementById('soon').hidden=true}
+if(os&&STORE[os]&&!k)location.replace(STORE[os]);
+</script>
+</body></html>
